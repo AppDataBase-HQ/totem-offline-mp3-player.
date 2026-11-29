@@ -8,9 +8,9 @@
 
 ### 📥 Скачать (Android APK)
 
-👉 **[Скачать Totem (последняя версия APK)](https://github.com/AppDataBase-HQ/totem-offline-mp3-player./releases/latest/download/app-debug.apk)**
+👉 **[Скачать Totem (последняя версия APK)](https://github.com/AppDataBase-HQ/totem-offline-mp3-player./releases/download/v1.0.0/app-debug.apk.2)**
 
-*(Предыдущие сборки и история версий — в разделе [Releases](https://github.com/AppDataBase-HQ/totem-offline-mp3-player./releases))*
+*(Все сборки и история версий — в разделе [Releases](https://github.com/AppDataBase-HQ/totem-offline-mp3-player./releases))*
 
 ---
 
@@ -26,7 +26,7 @@
 
 ### 📲 Установка на Android
 1. Нажмите на ссылку **«Скачать Totem (последняя версия APK)»** выше.
-2. Запустите загруженный файл `app-debug.apk`.
+2. Откройте скачанный файл (если в конце имени есть `.2`, переименуйте его в `app-debug.apk`).
 3. Подтвердите установку из неизвестных источников, если Android покажет системный запрос, и нажмите **Установить**.
 
 ---
