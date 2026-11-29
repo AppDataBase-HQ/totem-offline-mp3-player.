@@ -14,7 +14,8 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Unzip project archive
-        run: unzip -o TotemOfflineMP3Player-v6-media-imports-fixed.zip -d project
+        run: unzip -o TotemOfflineMP3Player-v7-neon-segment-equalizer.zip -d project
+
 
 
       - name: Set up JDK 17
