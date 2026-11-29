@@ -1,6 +1,6 @@
 # 🎵 Totem — Offline MP3 Player для Android
 
-**Totem** — лёгкий офлайн-плеер для Android, созданный для прослушивания вашей личной музыкальной коллекции. Никакого интернета, рекламы, подписок и сбора данных — только ваша музыка, живой визуализатор и удобные инструменты.
+**Totem** — лёгкий офлайн-плеер для Android, созданный для прослушивания вашей личной музыкальной коллекции. Никакого интернета, рекламы, подписок и сбора данных — только ваша музыка и удобные инструменты.
 
 > **English:** Totem is a lightweight, offline-first Android audio player with a 56-bar spectrum visualizer, custom themes, and a built-in WAV ringtone cutter. 100% private and ad-free.
 
