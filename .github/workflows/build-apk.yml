@@ -14,7 +14,8 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Unzip project archive
-        run: unzip -o TotemOfflineMP3Player-v7-neon-segment-equalizer.zip -d project
+        run:  unzip -o TotemOfflineMP3Player-v8-equalizer-fitted.zip -d project
+
 
 
 
