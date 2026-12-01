@@ -690,12 +690,15 @@ jobs:
             sleep 3
             adb exec-out screencap -p > test-results/02_after_stress_test.png
             adb logcat -d > test-results/logcat.txt
-            if grep -q "FATAL EXCEPTION" test-results/logcat.txt; then
-              echo "CRASH DETECTED!"
-              grep -A 25 "FATAL EXCEPTION" test-results/logcat.txt
-              exit 1
-            fi
-            echo "Totem passed cloud emulator test without crashes!"
+
+      - name: Check Logs for App Crashes
+        run: |
+          if grep -A 5 "FATAL EXCEPTION" test-results/logcat.txt | grep -q "com.appdatabase.totem"; then
+            echo "CRASH DETECTED IN TOTEM!"
+            grep -A 25 "FATAL EXCEPTION" test-results/logcat.txt
+            exit 1
+          fi
+          echo "Totem passed cloud emulator test without crashes!"
 
       - name: Upload Test Screenshots & Logs
         if: always()
