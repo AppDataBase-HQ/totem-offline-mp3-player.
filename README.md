@@ -10,7 +10,7 @@ No streaming subscriptions, no intrusive ads, no trackers, and no file uploads. 
 
 ### 📥 Download for Android (APK)
 
-👉 **[DOWNLOAD Totem (APK)](https://github.com/Cainari-Factory/totem-offline-mp3-player/releases)**
+👉 **[DOWNLOAD Totem (APK)](https://github.com/Cainari-Factory/totem-offline-mp3-player./releases)**
 
 ✅ **Tested & Verified:** All APK files have been tested in **Google Firebase Test Lab** and verified with automated Android emulator stability checks.
 
