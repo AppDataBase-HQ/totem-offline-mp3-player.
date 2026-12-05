@@ -1,51 +1,55 @@
-# 🎵 Totem — музыкальный проигрыватель для Android
+# 🎵 Totem — Offline MP3 Player with Equalizer for Android
 
-**Totem** — лёгкий автономный музыкальный проигрыватель для Android, созданный для прослушивания любимой музыки, хранящейся непосредственно на вашем устройстве.
+**Totem** is a stylish offline Android audio player by **Cainari-Factory**, crafted for enjoying local music, fine-tuning sound, and creating custom ringtones without an internet connection.
 
-Никакого интернета, рекламы, платных подписок и сбора личных данных. Только ваша музыка, удобное управление и стильное оформление.
+No streaming subscriptions, no intrusive ads, no trackers, and no file uploads. Just your local music library, crisp sound, and complete playback control.
 
----
-
-### 📥 Скачать для Android (APK)
-
-👉 **[СКАЧАТЬ TOTEM v1.0.0 — APK](https://github.com/AppDataBase-HQ/totem-offline-mp3-player./releases/download/v1.0.0/app-debug.apk)**
-
-Все доступные сборки и история обновлений находятся в разделе [Releases](https://github.com/AppDataBase-HQ/totem-offline-mp3-player./releases).
+> **Listen. Tune. Create.**
 
 ---
 
-### ✨ Основные возможности
+### 📥 Download for Android (APK)
 
-* **Воспроизведение музыки:** добавление сразу нескольких музыкальных файлов из памяти устройства. Поддерживаются форматы MP3, FLAC, WAV, M4A, AAC, OGG, Opus и другие. Удобный список композиций, перемотка на 10 секунд вперёд и назад, шкала воспроизведения и регулировка громкости.
+👉 **[DOWNLOAD Totem (APK)](https://github.com/Cainari-Factory/totem-offline-mp3-player/releases)**
 
-* **Неоновая звуковая анимация:** 56 вертикальных столбцов, состоящих из отдельных светящихся сегментов, которые образуют динамичную картину звучащей музыки. Холодные неоновые оттенки голубого, цианового, бирюзового и синего дополняются фиолетовыми и сиреневыми акцентами. Мягкое свечение, яркие световые блики и зеркальное отражение столбцов создают атмосферу Synthwave и Cyberpunk на глубоком чёрном фоне.
-
-* **Четыре варианта оформления:** классическая тёмная тема, космическая тематика, природные мотивы и анимированная городская улица Нью-Йорка.
-
-* **Создание мелодий для звонка:** возможность выбрать любой фрагмент музыкальной композиции продолжительностью до 30 секунд, прослушать его и сохранить в формате WAV. Для сохранения используется стандартное системное окно Android.
-
-* **Поддержка нескольких языков:** интерфейс автоматически подстраивается под язык устройства. Доступны русский, румынский, английский и итальянский языки.
-
-* **Конфиденциальность:** приложение работает без подключения к интернету и не передаёт личные данные. Для выбора музыкальных файлов используется стандартное средство Android. Полный доступ ко всей памяти устройства не требуется.
+✅ **Tested & Verified:** All APK files have been tested in **Google Firebase Test Lab** and verified with automated Android emulator stability checks.
 
 ---
 
-### 📲 Как установить Totem на Android
+### ✨ Key Features
 
-1. Нажмите на ссылку **«СКАЧАТЬ TOTEM v1.0.0 — APK»** выше.
-2. Дождитесь завершения загрузки файла `app-debug.apk`.
-3. Откройте загруженный файл.
-4. Если Android запросит разрешение на установку приложений из неизвестных источников, предоставьте его в настройках системы.
-5. Нажмите **«Установить»** и дождитесь завершения установки.
+* **Offline Local Track Playback:** easily load audio files straight from device storage with multi-file selection (MP3, OGG, and other supported formats).
 
-После установки Totem будет готов к использованию!
+* **5-Band Equalizer with Presets:** built-in Web Audio API sound processing with 6 ready-to-use presets — **Flat**, **Pop**, **Rock**, **Jazz**, **Classic**, and **Bass**. Your chosen preset is automatically saved between sessions.
+
+* **Smooth Audio Visualizer:** real-time frequency visualization with fluid, balanced animation and signature visual themes.
+
+* **Ringtone Maker & WAV Export:** built-in tool to create and save custom audio clips in **WAV** format directly to device storage using the Android system dialog.
+
+* **Lockscreen & Notification Controls:** full Android `MediaSession` integration — switch tracks (Previous / Next), Play / Pause, and seek right from the lockscreen, while returning to the app preserves your active session without reloading.
+
+* **Multilingual Interface:** supports **EN**, **RU**, **IT**, and **RO** across controls and equalizer presets.
+
+* **Signature Cainari-Factory Quality:** sleek dark neon UI paired with verified builds tested in **Google Firebase Test Lab** and Android emulator suites.
 
 ---
 
-### 🎧 Totem — музыка без границ и лишних ограничений
+### 📲 How to Install Totem on Android
 
-Ваша музыкальная коллекция, стильная неоновая атмосфера и всё необходимое для комфортного прослушивания — в одном приложении.
+1. Tap the **“DOWNLOAD Totem (APK)”** link above (opens the **Releases** page).
+2. In the latest release, open **Assets** and download `app-debug.apk`.
+3. Open the downloaded file on your Android device.
+4. If Android asks for permission to install apps from unknown sources, allow it in system settings.
+5. Tap **“Install”** and wait for the installation to finish.
 
-**Без интернета. Без рекламы. Без подписок. Только музыка.**
+Once installed, Totem is ready to use!
 
-© 2026 Constantin Istratii. Totem. Все права защищены.
+---
+
+### 🎧 Totem — Your Music Without Limits
+
+An offline music player, 5-band equalizer, live visualizer, lockscreen controls, and WAV ringtone export — all in one app.
+
+**No internet. No ads. No subscriptions. Tested in Google Firebase Test Lab.**
+
+© 2026 Constantin Istratii • **Cainari-Factory**. All rights reserved.
