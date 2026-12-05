@@ -9,6 +9,9 @@ concurrency:
   group: totem-build-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -644,18 +647,37 @@ jobs:
           }
           EOF
 
-      - name: Rebrand UI and metadata to Cainari-Factory
+      - name: Rebrand UI and metadata to Cainari-Factory and bump versionCode
         shell: bash
         run: |
           set -euo pipefail
-          python3 - << 'PYEOF'
-          import glob, os, re
+          python3 - "$GITHUB_RUN_NUMBER" << 'PYEOF'
+          import glob, os, re, sys
 
+          run_number = int(sys.argv[1])
           app_dir = "project/android/app"
           src_main = os.path.join(app_dir, "src", "main")
           res_dir = os.path.join(src_main, "res")
           assets_dir = os.path.join(src_main, "assets")
           manifest_path = os.path.join(src_main, "AndroidManifest.xml")
+
+          # 0. Bump versionCode safely so Android updates smoothly over older builds
+          for gradle_name in ("build.gradle.kts", "build.gradle"):
+              gpath = os.path.join(app_dir, gradle_name)
+              if os.path.exists(gpath):
+                  with open(gpath, "r", encoding="utf-8") as f:
+                      gtxt = f.read()
+                  updated, count = re.subn(
+                      r"(versionCode\s*[= ]\s*)\d+",
+                      lambda m: f"{m.group(1)}{run_number}",
+                      gtxt,
+                      count=1
+                  )
+                  if count == 1:
+                      with open(gpath, "w", encoding="utf-8") as f:
+                          f.write(updated)
+                      print(f"Updated versionCode={run_number} in {gpath}")
+                  break
 
           brand_target = "Cainari-Factory"
           brand_re = re.compile(r'(?i)\bapp[\s-]*data[\s-]*base(?:[\s_-]*hq)?\b')
@@ -932,3 +954,11 @@ jobs:
           path: test-results/
           if-no-files-found: warn
           retention-days: 14
+
+      - name: Publish public APK to Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: Totem — Cainari-Factory v1.0.0
+          files: project/android/app/build/outputs/apk/debug/app-debug.apk
+          fail_on_unmatched_files: true
