@@ -647,7 +647,7 @@ jobs:
           }
           EOF
 
-      - name: Rebrand UI and metadata to Cainari-Factory and bump versionCode
+      - name: Rebrand UI and metadata to Cainari-Factory, unify signature footer, and bump versionCode
         shell: bash
         run: |
           set -euo pipefail
@@ -681,6 +681,10 @@ jobs:
 
           brand_target = "Cainari-Factory"
           brand_re = re.compile(r'(?i)\bapp[\s-]*data[\s-]*base(?:[\s_-]*hq)?\b')
+          footer_copyright_re = re.compile(
+              r'((?:©|&copy;|\(c\))\s*20\d{2}\s+Istratii\s*(?:•|&bull;|·|\-|\|)\s*)(?:Totem(?:\s+Player)?|CRYPTONEX|SaveBox|App[\s-]*Data[\s-]*Base(?:[\s_-]*HQ)?)',
+              re.IGNORECASE
+          )
           brand_replacements = 0
           brand_touched_files = []
 
@@ -697,7 +701,10 @@ jobs:
                   hits[0] += 1
                   return brand_target
 
-              return brand_re.sub(_repl, text), hits[0]
+              res = brand_re.sub(_repl, text)
+              res, f_cnt = footer_copyright_re.subn(r'\g<1>' + brand_target, res)
+              hits[0] += f_cnt
+              return res, hits[0]
 
           # 1. WebView assets: HTML (text nodes + user-facing attrs), JS (string literals only), CSS/JSON/TXT/MD
           html_attr_re = re.compile(
@@ -707,6 +714,9 @@ jobs:
           xml_text_node_re = re.compile(r'(>)([^<>]+)(<)')
           js_token_re = re.compile(
               r'//[^\n]*|/\*[\s\S]*?\*/|`(?:\\.|[^`\\])*`|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\''
+          )
+          html_brand_highlight_re = re.compile(
+              r'((?:©|&copy;|\(c\))\s*20\d{2}\s+Istratii\s*(?:•|&bull;|·)\s*)(Cainari-Factory)'
           )
 
           if os.path.isdir(assets_dir):
@@ -718,7 +728,7 @@ jobs:
                       continue
                   with open(fpath, "r", encoding="utf-8", errors="ignore") as f:
                       orig = f.read()
-                  if not brand_re.search(orig):
+                  if not brand_re.search(orig) and not footer_copyright_re.search(orig) and "Istratii" not in orig:
                       continue
 
                   file_hits = [0]
@@ -733,9 +743,13 @@ jobs:
 
                       def _sub_html_text(m):
                           val, cnt = replace_brand_safe(m.group(2))
-                          if cnt > 0:
-                              file_hits[0] += cnt
-                              return m.group(1) + val + m.group(3)
+                          val2, h_cnt = html_brand_highlight_re.subn(
+                              r'\g<1><span style="color:#27d9ff;font-weight:700">\g<2></span>',
+                              val
+                          )
+                          if cnt > 0 or h_cnt > 0:
+                              file_hits[0] += cnt + h_cnt
+                              return m.group(1) + val2 + m.group(3)
                           return m.group(0)
 
                       updated = html_attr_re.sub(_sub_html_attr, orig)
@@ -770,7 +784,7 @@ jobs:
               for fpath in sorted(glob.glob(os.path.join(src_main, "**", code_ext), recursive=True)):
                   with open(fpath, "r", encoding="utf-8") as f:
                       orig = f.read()
-                  if not brand_re.search(orig):
+                  if not brand_re.search(orig) and not footer_copyright_re.search(orig):
                       continue
 
                   file_hits = [0]
@@ -808,7 +822,7 @@ jobs:
           for fpath in xml_files:
               with open(fpath, "r", encoding="utf-8") as f:
                   orig = f.read()
-              if not brand_re.search(orig):
+              if not brand_re.search(orig) and not footer_copyright_re.search(orig):
                   continue
 
               file_hits = [0]
